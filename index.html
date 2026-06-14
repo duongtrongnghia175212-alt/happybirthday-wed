@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: 'Press Start 2P', cursive;
+    text-align: center;
+}
+
+/* chữ chính */
+h1 {
+    position: absolute;
+    width: 100%;
+    top: 28%;
+    font-size: 70px;
+    color: yellow;
+    text-shadow: 0 0 10px red, 0 0 25px orange;
+    opacity: 0;
+    transition: 0.8s;
+
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* bánh */
+.cake {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 90px;
+    z-index: 2;
+}
+
+/* hiệu ứng rơi */
+.heart, .word, .firework {
+    position: absolute;
+    z-index: 1;
+}
+
+.heart {
+    color: red;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+.word {
+    color: cyan;
+    font-size: 14px;
+    animation: fall linear infinite;
+}
+
+.firework {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+/* animation */
+@keyframes fall {
+    0% { transform: translateY(-10px); }
+    100% { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text"></h1>
+<div class="cake">🎂</div>
+
+<!-- 🎵 YOUTUBE NHẠC -->
+<iframe id="yt"
+width="0" height="0"
+src="https://www.youtube.com/embed/3kyn9Es4HoY?autoplay=0&loop=1&playlist=3kyn9Es4HoY"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+// 👉 bật nhạc khi click (fix chặn autoplay)
+document.body.addEventListener("click", () => {
+    let yt = document.getElementById("yt");
+    yt.src = "https://www.youtube.com/embed/3kyn9Es4HoY?autoplay=1&mute=0&loop=1&playlist=3kyn9Es4HoY";
+}, { once: true });
+
+
+// chữ chính
+let words = ["CHÚC MỪNG", "SINH NHẬT", "ÔNG NỘI"];
+let i = 0;
+
+function showText() {
+    if (i < words.length) {
+        let t = document.getElementById("text");
+        t.innerText = words[i];
+        t.style.opacity = 1;
+
+        setTimeout(() => {
+            t.style.opacity = 0;
+            i++;
+            setTimeout(showText, 800);
+        }, 2000);
+    }
+}
+showText();
+
+// tim rơi
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (2+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+}, 200);
+
+// chữ rơi
+setInterval(() => {
+    let w = document.createElement("div");
+    w.className = "word";
+    w.innerText = "Happy Birthday";
+    w.style.left = Math.random()*100 + "vw";
+    w.style.animationDuration = (3+Math.random()*3)+"s";
+    document.body.appendChild(w);
+    setTimeout(()=>w.remove(),6000);
+}, 400);
+
+// pháo hoa
+function firework(x,y){
+    for(let i=0;i<20;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left=x+"px";
+        f.style.top=y+"px";
+        f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+
+        let angle=Math.random()*2*Math.PI;
+        let dist=Math.random()*100;
+
+        f.animate([
+            {transform:"translate(0,0)"},
+            {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`}
+        ],{duration:1000});
+
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+setInterval(()=>{
+    firework(Math.random()*window.innerWidth, Math.random()*window.innerHeight/2);
+},800);
+
+</script>
+
+</body>
+</html>
